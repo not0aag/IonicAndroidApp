@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/settings" text="Settings"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Device info</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-shell">
+    <ion-list inset="true" *ngIf="device">
+      <ion-list-header>Device</ion-list-header>
+      <ion-item>
+        <ion-label>Model</ion-label>
+        <ion-note slot="end">{{ device.model }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Platform</ion-label>
+        <ion-note slot="end">{{ device.platform }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>OS version</ion-label>
+        <ion-note slot="end">{{ device.osVersion }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Manufacturer</ion-label>
+        <ion-note slot="end">{{ device.manufacturer }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Virtual device</ion-label>
+        <ion-note slot="end">{{ device.isVirtual ? 'Yes' : 'No' }}</ion-note>
+      </ion-item>
+    </ion-list>
+
+    <ion-list inset="true">
+      <ion-list-header>Network</ion-list-header>
+      <ion-item>
+        <ion-label>Connection</ion-label>
+        <ion-badge slot="end" [color]="networkType === 'none' ? 'danger' : 'success'">{{ networkType }}</ion-badge>
+      </ion-item>
+    </ion-list>
+
+    <ion-list inset="true">
+      <ion-list-header>Battery</ion-list-header>
+      <ion-item *ngIf="battery.supported">
+        <ion-label>Level</ion-label>
+        <ion-note slot="end">{{ battery.level }}%</ion-note>
+      </ion-item>
+      <ion-item *ngIf="battery.supported">
+        <ion-progress-bar
+          [value]="(battery.level || 0) / 100"
+          [color]="(battery.level || 0) > 20 ? 'success' : 'danger'"
+        ></ion-progress-bar>
+      </ion-item>
+      <ion-item *ngIf="battery.supported">
+        <ion-label>Charging</ion-label>
+        <ion-badge slot="end" [color]="battery.charging ? 'success' : 'medium'">
+          {{ battery.charging ? 'Charging' : 'Not charging' }}
+        </ion-badge>
+      </ion-item>
+      <ion-item *ngIf="!battery.supported">
+        <ion-label>Battery information is not available on this device.</ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

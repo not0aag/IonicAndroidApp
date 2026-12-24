@@ -1,0 +1,20 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Station map</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="locateMe()" [disabled]="locating" aria-label="Locate me">
+        <ion-icon slot="icon-only" name="locate"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="false" class="map-content">
+  <app-offline-banner [message]="banner"></app-offline-banner>
+  <div #mapHost class="map-host" role="application" aria-label="Map of Bike Share Toronto stations"></div>
+  <div class="legend" aria-hidden="true">
+    <span><i class="available"></i> Bikes</span>
+    <span><i class="low"></i> Low</span>
+    <span><i class="empty"></i> Empty / closed</span>
+  </div>
+</ion-content>

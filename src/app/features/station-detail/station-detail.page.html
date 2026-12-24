@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/stations" text="Stations"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ station?.name || 'Station' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-shell ion-padding" *ngIf="station">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>{{ station.address }}</ion-card-subtitle>
+        <ion-card-title>{{ station.name }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="status-row">
+          <ion-badge [color]="station.status === 'in_service' ? 'success' : 'danger'">
+            {{ station.status === 'in_service' ? 'In Service' : 'Out of Service' }}
+          </ion-badge>
+          <span>{{ availabilityText }}</span>
+        </div>
+        <app-availability-bar [station]="station" [showLegend]="true"></app-availability-bar>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-list class="detail-list">
+      <ion-item>
+        <ion-label>Station ID</ion-label>
+        <ion-note slot="end">{{ station.id }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Capacity</ion-label>
+        <ion-note slot="end">{{ station.capacity }} docks</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Available bikes</ion-label>
+        <ion-note slot="end">{{ station.availableBikes }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Available docks</ion-label>
+        <ion-note slot="end">{{ station.availableDocks }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Distance</ion-label>
+        <ion-note slot="end">{{ distanceKm | distance: units }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>Coordinates</ion-label>
+        <ion-note slot="end">{{ station.latitude | number: '1.4-4' }}, {{ station.longitude | number: '1.4-4' }}</ion-note>
+      </ion-item>
+      <ion-item>
+        <ion-label>City</ion-label>
+        <ion-note slot="end">{{ station.city }}</ion-note>
+      </ion-item>
+    </ion-list>
+
+    <div class="actions">
+      <ion-button expand="block" (click)="openDirections()">
+        <ion-icon slot="start" name="navigate" aria-hidden="true"></ion-icon>
+        Directions
+      </ion-button>
+      <ion-button expand="block" fill="outline" (click)="toggleFavourite()">
+        <ion-icon slot="start" [name]="favourite ? 'star' : 'star-outline'" aria-hidden="true"></ion-icon>
+        {{ favourite ? 'Favourited' : 'Favourite' }}
+      </ion-button>
+      <ion-button expand="block" fill="outline" (click)="shareStation()">
+        <ion-icon slot="start" name="share-social" aria-hidden="true"></ion-icon>
+        Share
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="missing">
+    <ion-icon name="bicycle-outline" aria-hidden="true"></ion-icon>
+    <p>That station could not be found.</p>
+    <ion-button (click)="goBack()">Back to stations</ion-button>
+  </div>
+</ion-content>
