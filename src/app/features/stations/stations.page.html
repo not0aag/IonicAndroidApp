@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Bike Share Toronto</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="refresh()" aria-label="Refresh stations">
+        <ion-icon slot="icon-only" name="refresh"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [debounce]="200"
+      placeholder="Search name or street"
+      [ngModel]="search"
+      (ionInput)="onSearch($event.detail.value)"
+      aria-label="Search stations"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [scrollY]="false">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="page-shell stations-shell">
+    <app-offline-banner [message]="banner"></app-offline-banner>
+    <p class="last-updated" *ngIf="lastUpdated">Last updated {{ lastUpdated | date: 'medium' }}</p>
+
+    <div class="controls">
+      <ion-segment
+        [value]="filter"
+        [scrollable]="true"
+        (ionChange)="onFilter($event.detail.value)"
+        aria-label="Filter stations"
+      >
+        <ion-segment-button value="all"><ion-label>All</ion-label></ion-segment-button>
+        <ion-segment-button value="bikes"><ion-label>Bikes</ion-label></ion-segment-button>
+        <ion-segment-button value="docks"><ion-label>Docks</ion-label></ion-segment-button>
+        <ion-segment-button value="favourites"><ion-label>Saved</ion-label></ion-segment-button>
+      </ion-segment>
+
+      <ion-item lines="none" class="sort-item">
+        <ion-select
+          label="Sort"
+          interface="popover"
+          [value]="sort"
+          (ionChange)="onSort($event.detail.value)"
+          aria-label="Sort stations"
+        >
+          <ion-select-option value="name">Name</ion-select-option>
+          <ion-select-option value="distance" [disabled]="!originKnown">Distance</ion-select-option>
+          <ion-select-option value="bikes">Most bikes</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </div>
+
+    <div class="skeleton-list" *ngIf="loading">
+      <ion-card *ngFor="let _ of [1, 2, 3, 4, 5]">
+        <ion-card-content>
+          <ion-skeleton-text animated style="width: 70%"></ion-skeleton-text>
+          <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+          <ion-skeleton-text animated style="width: 90%"></ion-skeleton-text>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="error-state" *ngIf="!loading && error">
+      <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+      <p>{{ error }}</p>
+      <ion-button (click)="refresh()">Retry</ion-button>
+    </div>
+
+    <div class="empty-state" *ngIf="!loading && !error && visibleStations.length === 0">
+      <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+      <p>No stations match this search or filter.</p>
+    </div>
+
+    <cdk-virtual-scroll-viewport
+      *ngIf="!loading && !error && visibleStations.length > 0"
+      itemSize="132"
+      class="station-viewport"
+    >
+      <app-station-card
+        *cdkVirtualFor="let station of visibleStations; trackBy: trackById"
+        [station]="station"
+        [favourite]="favouriteIds.has(station.id)"
+        [distanceKm]="distanceFor(station)"
+        [units]="units"
+        (open)="openStation($event)"
+        (favouriteToggle)="toggleFavourite($event)"
+      ></app-station-card>
+    </cdk-virtual-scroll-viewport>
+  </div>
+</ion-content>

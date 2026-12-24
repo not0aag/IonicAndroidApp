@@ -1,0 +1,28 @@
+.stations-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.controls {
+  padding: 8px 8px 0;
+}
+
+.sort-item {
+  --background: transparent;
+  --padding-start: 8px;
+}
+
+.station-viewport {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.skeleton-list {
+  padding: 8px 12px;
+}
+
+ion-segment {
+  margin: 4px 4px 0;
+}

@@ -1,0 +1,30 @@
+ion-card {
+  margin: 0;
+  border-radius: 16px;
+}
+
+.detail-list {
+  margin: 12px 0 0;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--ion-color-medium);
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (min-width: 768px) {
+  .actions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

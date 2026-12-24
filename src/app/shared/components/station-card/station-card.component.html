@@ -1,0 +1,29 @@
+<article class="station-card" [attr.data-tone]="tone">
+  <button type="button" class="card-main" (click)="onOpen()" [attr.aria-label]="'Open ' + station.name">
+    <div class="card-top">
+      <h2>{{ station.name }}</h2>
+      <span class="distance">{{ distanceKm | distance: units }}</span>
+    </div>
+    <p class="meta">
+      <strong>{{ bikesLabel }}</strong>
+      <span aria-hidden="true">·</span>
+      <strong>{{ docksLabel }}</strong>
+    </p>
+    <app-availability-bar [station]="station"></app-availability-bar>
+    <div class="card-bottom">
+      <ion-badge [color]="station.status === 'in_service' ? 'success' : 'danger'">
+        {{ statusLabel }}
+      </ion-badge>
+      <span class="tone-label">{{ availabilityText }}</span>
+    </div>
+  </button>
+  <button
+    type="button"
+    class="fav-btn"
+    (click)="onFavourite($event)"
+    [attr.aria-label]="favourite ? 'Remove ' + station.name + ' from favourites' : 'Add ' + station.name + ' to favourites'"
+    [attr.aria-pressed]="favourite"
+  >
+    <ion-icon [name]="favourite ? 'star' : 'star-outline'" [color]="favourite ? 'warning' : 'medium'" aria-hidden="true"></ion-icon>
+  </button>
+</article>
